@@ -1,10 +1,11 @@
-1.Diferenta dintre git add si git commit este ca cu git add adaug codul intr un 
-server local, urmand ca apoi cu commit sa l trec mai departe in repo, find asteptat
-sa fie revizat de un team leader.
+1.
+git add - comanda care salveaza pe computer-ul respectiv modificarile, adica in staging area;
+git commit - comanda trimite local codul, in istoricul respectiv.
 2.node_modules este locul unde se creaza pachetele, el se creeaza automat la comanda npm install
+si nu e nevoie sa ocupe spatiu degeaba, din moment ce se creaza printr o comanda 
 3.-D devDependencies sunt pachete necesare doar la dezvoltare si testare.
 La anulare cand am stricat intentinat Readme.md, la git status mi-a aparut un mesaj ca acesta 
-fost modificat.
-4.bf73731 e ultimul commit creat si procesul lui cum s-a dezvoltat head -> main add hello testare
+fost modificat. Git restore sterge modificarile si aduce proiectul la starea lui initiala, pana sa fi modificat ceva.
+4.bf73731 e ultimul commit creat si procesul lui cum s-a dezvoltat (head -> main locatia in pc si origin/main e locatia lui pe github) add hello testare
 dupa urmeaza al doilea commit cu codul de referinta f0a6c70 care arata ca am setat typescript project
-si initial commit cu numarul 651e821, find primul commit facut de noi.
+si initial commit cu numarul 651e821, find primul commit facut de noi. 
