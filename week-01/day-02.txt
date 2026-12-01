@@ -1,0 +1,8 @@
+De ce npm run hello poate rula cu succes chiar dacă ai erori de tip? Ce comandă le găsește?
+R: Pentru ca JavaScript verifica codul abia la rulare, spre deoasebire de TypeScript care verifica direct in
+codul scris. tsx este comanda care le gaseste.
+Când scrii tipul explicit și când îl lași pe TS să-l ghicească?
+La variabile cu valoare initiala nu e neaparat sa scrii tipul, iar la parametrii functiilor trebuie scris mereu tipul, pentru ca TS n-are de unde 
+sa le stie. Il folosim sa ghicească atunci cand folosim type inference, array, literal si union. Sau daca am inteles bine, cel mai bine il las sa ghiceasca cu unknown
+De ce e type Severity = "low" | "high" mai bun decât severity: string?
+Pentru ca verifica severitatea si se aproba, fiind mai usor de aflat tipul severitatii.
