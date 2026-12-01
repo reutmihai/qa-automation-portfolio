@@ -6,3 +6,19 @@ La variabile cu valoare initiala nu e neaparat sa scrii tipul, iar la parametrii
 sa le stie. Il folosim sa ghicească atunci cand folosim type inference, array, literal si union. Sau daca am inteles bine, cel mai bine il las sa ghiceasca cu unknown
 De ce e type Severity = "low" | "high" mai bun decât severity: string?
 Pentru ca verifica severitatea si se aproba, fiind mai usor de aflat tipul severitatii.
+
+1. Schimbă "failed" din array în "fail".
+Passed: 1
+Failed: 1
+Raspuns: Practic, am schimbat tipul failed in fail, iar in obiect contorizeaza cele tipuri cu failed
+
+2.Șterge durationMs de la un rezultat.
+Passed: 1
+Failed: 1
+Raspuns: din cauza ca interfata are 3 tipuri, iar la la obiectul results, avem nevoie de toate 3 tipuri declarate, de asta da eroare
+
+3.Scrie durationMs: "1200", cu ghilimele.
+Raspuns: am pus string, iar tipul e nevoie sa fie tip numar.
+
+4.Apelează countByStatus(results, "broken")
+Raspuns: Nu avem declarat niciun broken, asa ca n o sa l gaseasca
