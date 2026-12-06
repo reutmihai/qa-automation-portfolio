@@ -221,12 +221,3 @@ console.log(anyNumber.toUpperCase());
 
 // eroarea vine abia la compilare
 
-
-Trei commit-uri separate, cu convenția nouă (literă mare, imperativ):
-
-Add Day 2 lesson
-Add Day 2 exercises
-Add Day 2 notes (cu răspunsurile la teorie și erorile din experimente)
-
-Apoi git push și îmi scrii „gata”. Mă uit direct în repo și rulez și eu tsc pe codul tău.
-*/
