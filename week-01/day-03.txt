@@ -1,0 +1,10 @@
+1.Care e diferența dintre filter și find, ca tip returnat?
+R: Diferenta e: filter practic filtreaza toate elementele din acel array cu o anumita conditie data, facand un nou array, 
+pe cand find returneaza doar primul element ce respecta o regula pusa.
+
+2.De ce (x: number) => { x * 2 } returnează undefined?
+R: Se returneaza undefined pentru ca s-au pus acoladele {} si in cazul asta trebuie scris return, daca era fara acolade returna valoare buna.
+
+3.Ce primești de la [].reduce((s, x) => s + x), fără valoare de start? Dar cu , 0?
+R: Fara valoare de start primesti undefined, pentru ca avem nevoie de valoarea de start, iar cu 0, primesti s + x, s find un numar dintr un
+array pe care l am selectat ca find s, iar s are valoare 0, se vor aduna toate numerele din array pe rand.
