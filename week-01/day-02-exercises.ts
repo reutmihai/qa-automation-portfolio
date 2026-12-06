@@ -90,8 +90,8 @@ function passRate(list: TestResult[]): number {
 console.log(`Pass rate: ${passRate(results)}%`); // 50%
 console.log(`Pass rate listă goală: ${passRate([])}%`); // 0%
 
-//                 ##### V #####
-//              ##### SLOW TEST #####
+//                                     ##### V #####
+//                                 ##### SLOW TEST #####
 function slowestTest(list: TestResult[]): TestResult | undefined {
   let slowest: TestResult | undefined = undefined;
   for (const r of list) {
@@ -155,10 +155,7 @@ for (const bug of urgent) {
 
 //                                 ##### VI B #####
 //                                ##### BUGS #####
-/*
-Creează type Severity = "low" | "medium" | "high" | "critical" și scrie countBySeverity(bugs: Bug[], severity: Severity): number. 
-Afișează câte bug-uri sunt de fiecare severitate.
-*/
+
 type Severity = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
 
 function countSeverity(bugs: Bug[], severity: Severity): number {
@@ -186,14 +183,34 @@ interface TestStep {
 }
 
 const steps: TestStep[] = [
-    { action: "Check username already taken", expected: "Message username already taken", actual: "PASS" },
-    { action: "Check password is correct", expected: "Register successfully", actual: "PASS"},
-    { action: "Check without password", expected: "It needs a password", actual: "FAIL"}
-]
+  {
+    action: "Login with standard_user",
+    expected: "Products page is shown",
+    actual: "Products page is shown",
+  },
+  {
+    action: "Login with locked_out_user",
+    expected: "Locked out error is shown",
+    actual: "Products page is shown",
+  },
+  {
+    action: "Login with empty password",
+    expected: "Password is required error",
+    actual: "Password is required error",
+  },
+  { action: "Logout", expected: "Login page is shown" },
+];
 
 function printStep(step: TestStep): void {
-  if (step.actual === "PASS") console.log("PASS");
-  else console.log("FAIL");
+  if (step.actual === undefined) {
+    console.log(`NOT RUN: ${step.action}`);
+  } else if (step.expected === step.actual) {
+    console.log(`PASS: ${step.action}`);
+  } else {
+    console.log(
+      `FAIL: ${step.action}, expected "${step.expected}", got "${step.actual}"`
+    );
+  }
 }
 
 for (const step of steps) {
