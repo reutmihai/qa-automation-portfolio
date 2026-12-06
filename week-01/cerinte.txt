@@ -1,0 +1,277 @@
+Config de test: 
+declară baseUrl, timeoutMs, headless și retries cu tipuri explicite. Afișează-le într-o propoziție.
+
+Browsere: 
+creează type Browser = "chromium" | "firefox" | "webkit". Scrie getBrowserLabel(b: Browser): string, care returnează 
+„Chrome/Edge”, „Firefox” sau „Safari”. Folosește switch.
+
+Durata totală: 
+copiază TestResult și results, adaugă încă 3 rezultate. Calculează durata totală cu o buclă for...of.
+
+Pass rate: scrie passRate(list: TestResult[]): number, care returnează procentul de teste passed, rotunjit la o zecimală. 
+Indiciu: Number(x.toFixed(1)). Ce se întâmplă dacă lista e goală? Tratează cazul.
+
+Cel mai lent test: 
+scrie slowestTest(list: TestResult[]): TestResult | undefined. De ce poate fi undefined? Afișează rezultatul cu narrowing.
+
+Bug-uri: 
+creează interface Bug cu id: number, title: string și severity: "low" | "medium" | "high" | "critical". Fă o listă cu 6 
+bug-uri inspirate din crowdtesting. Scrie getUrgentBugs(bugs: Bug[]): Bug[], care returnează doar high și critical.
+
+Câmp opțional: 
+adaugă în TestResult câmpul errorMessage?: string. Scrie printResult(r: TestResult): void, care afișează ✓ login works
+ (1200ms). Pentru teste picate adaugă și eroarea, doar dacă există.
+ 
+Useri de test (pregătire pentru Săptămâna 2): pe saucedemo.com există userii standard_user, locked_out_user, problem_user și 
+performance_glitch_user, toți cu parola secret_sauce. Creează type UserType = "standard" | "locked_out" | "problem" | 
+"performance_glitch" și interface User { username: string; password: string; type: UserType }. Fă lista cu cei 4. 
+Scrie canLogin(user: User): boolean: doar locked_out nu se poate loga.
+
+Bonus: declară let data: unknown = "hello" și încearcă data.toUpperCase(). Ce eroare primești? Repar-o cu if (typeof data === "string"). Apoi schimbă unknown în any și observă că eroarea dispare. De aceea any e periculos.
+
+Partea 4: Commit-uri și ce îmi trimiți
+
+Trei commit-uri separate, cu convenția nouă (literă mare, imperativ):
+
+Add Day 2 lesson
+Add Day 2 exercises
+Add Day 2 notes (cu răspunsurile la teorie și erorile din experimente)
+
+Apoi git push și îmi scrii „gata”. Mă uit direct în repo și rulez și eu tsc pe codul tău.
+
+
+
+
+
+
+
+
+
+
+
+// ============================================================
+// Exercițiul 1: Config de test
+// ============================================================
+const baseUrl: string = "https://www.saucedemo.com";
+const timeoutMs: number = 30000;
+const headless: boolean = true;
+const retries: number = 2;
+
+console.log(
+  `Testele rulează pe ${baseUrl}, cu timeout de ${timeoutMs}ms, ` +
+    `headless: ${headless}, retries: ${retries}.`
+);
+
+// ============================================================
+// Exercițiul 2: Browsere
+// ============================================================
+type Browser = "chromium" | "firefox" | "webkit";
+
+function getBrowserLabel(b: Browser): string {
+  switch (b) {
+    case "chromium":
+      return "Chrome/Edge";
+    case "firefox":            
+      return "Firefox";
+    case "webkit":
+      return "Safari";
+  }
+}
+
+console.log(getBrowserLabel("chromium")); // Chrome/Edge
+console.log(getBrowserLabel("firefox")); // Firefox
+console.log(getBrowserLabel("webkit")); // Safari
+
+// ============================================================
+// Exercițiul 3: Durata totală
+// (TestResult are deja câmpul opțional de la exercițiul 7)
+// ============================================================
+type Status = "passed" | "failed" | "skipped";
+
+interface TestResult {
+  name: string;
+  status: Status;
+  durationMs: number;
+  errorMessage?: string; // exercițiul 7
+}
+
+const results: TestResult[] = [
+  { name: "login works", status: "passed", durationMs: 1200 },
+  {
+    name: "checkout total is correct",
+    status: "failed",
+    durationMs: 3400,
+    errorMessage: "Expected $32.39, got $29.99",
+  },
+  { name: "logout", status: "skipped", durationMs: 0 },
+  // cele 3 rezultate noi
+  { name: "add item to cart", status: "passed", durationMs: 900 },
+  { name: "sort products by price", status: "passed", durationMs: 1500 },
+  {
+    name: "locked user sees error",
+    status: "failed",
+    durationMs: 2100,
+    // fără errorMessage: printResult trebuie să meargă și așa
+  },
+];
+
+function totalDuration(list: TestResult[]): number {
+  let total = 0;
+  for (const r of list) {
+    total += r.durationMs;
+  }
+  return total;
+}
+
+const total = totalDuration(results);
+console.log(`Durata totală: ${total}ms (${total / 1000}s)`); // 9100ms (9.1s)
+
+// ============================================================
+// Exercițiul 4: Pass rate
+// ============================================================
+function countByStatus(list: TestResult[], status: Status): number {
+  let count = 0;
+  for (const r of list) {
+    if (r.status === status) {
+      count++;
+    }
+  }
+  return count;
+}
+
+function passRate(list: TestResult[]): number {
+  if (list.length === 0) {
+    return 0; // altfel 0 / 0 = NaN
+  }
+  const passed = countByStatus(list, "passed");
+  const rate = (passed / list.length) * 100;
+  return Number(rate.toFixed(1));
+}
+
+console.log(`Pass rate: ${passRate(results)}%`); // 50%
+console.log(`Pass rate listă goală: ${passRate([])}%`); // 0%
+
+// ============================================================
+// Exercițiul 5: Cel mai lent test
+// Poate fi undefined pentru că o listă goală nu are niciun test.
+// ============================================================
+function slowestTest(list: TestResult[]): TestResult | undefined {
+  let slowest: TestResult | undefined = undefined;
+  for (const r of list) {
+    if (slowest === undefined || r.durationMs > slowest.durationMs) {
+      slowest = r;
+    }
+  }
+  return slowest;
+}
+
+const slow = slowestTest(results);
+if (slow !== undefined) {
+  console.log(`Cel mai lent: ${slow.name} (${slow.durationMs}ms)`);
+} else {
+  console.log("Nu există teste.");
+}
+
+// ============================================================
+// Exercițiul 6: Bug-uri
+// ============================================================
+interface Bug {
+  id: number;
+  title: string;
+  severity: "low" | "medium" | "high" | "critical";
+}
+
+const bugs: Bug[] = [
+  { id: 1, title: "App crashes when uploading a photo over 10MB", severity: "critical" },
+  { id: 2, title: "Payment fails with valid card on checkout", severity: "critical" },
+  { id: 3, title: "Login button unresponsive on Android 14", severity: "high" },
+  { id: 4, title: "Cart total not updated after removing item", severity: "high" },
+  { id: 5, title: "Text overlaps on small screens in settings", severity: "medium" },
+  { id: 6, title: "Typo in footer: 'Contcat us'", severity: "low" },
+];
+
+function getUrgentBugs(list: Bug[]): Bug[] {
+  return list.filter(
+    (bug) => bug.severity === "high" || bug.severity === "critical"
+  );
+}
+
+const urgent = getUrgentBugs(bugs);
+console.log(`Bug-uri urgente: ${urgent.length}`);
+for (const bug of urgent) {
+  console.log(`  #${bug.id} [${bug.severity}] ${bug.title}`);
+}
+
+// ============================================================
+// Exercițiul 7: Câmp opțional + printResult
+// ============================================================
+function statusIcon(s: Status): string {
+  switch (s) {
+    case "passed":
+      return "✓";
+    case "failed":
+      return "✗";
+    case "skipped":
+      return "–";
+  }
+}
+
+function printResult(r: TestResult): void {
+  let line = `${statusIcon(r.status)} ${r.name} (${r.durationMs}ms)`;
+  if (r.status === "failed" && r.errorMessage !== undefined) {
+    line += ` — ${r.errorMessage}`;
+  }
+  console.log(line);
+}
+
+for (const r of results) {
+  printResult(r);
+}
+
+// ============================================================
+// Exercițiul 8: Useri de test saucedemo
+// ============================================================
+type UserType = "standard" | "locked_out" | "problem" | "performance_glitch";
+
+interface User {
+  username: string;
+  password: string;
+  type: UserType;
+}
+
+const users: User[] = [
+  { username: "standard_user", password: "secret_sauce", type: "standard" },
+  { username: "locked_out_user", password: "secret_sauce", type: "locked_out" },
+  { username: "problem_user", password: "secret_sauce", type: "problem" },
+  {
+    username: "performance_glitch_user",
+    password: "secret_sauce",
+    type: "performance_glitch",
+  },
+];
+
+function canLogin(user: User): boolean {
+  return user.type !== "locked_out"; // comparația e deja boolean
+}
+
+for (const u of users) {
+  console.log(`${u.username}: ${canLogin(u) ? "se poate loga" : "blocat"}`);
+}
+
+// ============================================================
+// Bonus: unknown vs any
+// ============================================================
+const data: unknown = "hello";
+
+// data.toUpperCase();
+// ↑ Eroare: 'data' is of type 'unknown'.
+//   TS nu te lasă să folosești o valoare unknown până nu verifici ce e.
+
+if (typeof data === "string") {
+  console.log(data.toUpperCase()); // HELLO: aici TS știe că e string
+}
+
+// Cu `any` eroarea dispare, dar dacă data ar fi fost un număr,
+// programul ar fi crăpat abia la rulare. De aceea `any` e periculos:
+// let risky: any = 42;
+// risky.toUpperCase(); // TS tace, la rulare: TypeError
