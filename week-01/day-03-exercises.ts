@@ -18,7 +18,7 @@ const products: Product[] = [
 
 const getNames = (products: Product[]): string[] => products.map((r) => r.name);
 const names = getNames(products);
-console.log(`Numarul de produse: ${names.length}: ${names.join(", ")}`);
+console.log(`Products: ${names.length}: ${names.join(", ")}`);
 
 //                       ##  II  ##
 //                  ## FORMATED PRICES ##
@@ -64,10 +64,10 @@ const myCart = [
 const shoppingList = products.filter((r) => myCart.includes(r.name));
 console.log(shoppingList);
 
-const cartTotal = (cart: Product[]): number =>
+const cartTotal = (shoppingList: Product[]): number =>
   shoppingList.reduce((sum, p) => sum + p.price, 0);
 
-console.log(cartTotal(shoppingList).toFixed(2));
+console.log(`$${cartTotal(shoppingList).toFixed(2)}`);
 
 //         ######   VI   ######
 //   ###### SUMMARY OF CHECKOUT ######
@@ -141,4 +141,4 @@ console.log("All products in stock?", allInStock(products));
 const outOfStockItems = (products: Product[]): number => 
   products.filter((p)=> !p.inStock).length;
 
-console.log("Out of stock count", outOfStockItems(products));
+console.log("Out of stock count:", outOfStockItems(products));
