@@ -2,6 +2,7 @@
 Clasele descrie forma datelor si controleaza comportamentul, pe cand interface se foloseste doar pentru forma datelor, fara functii
  proprii.
 2.Ce face this și când e obligatoriu?
-this reprezinta obiectul curent, poti sa apelezi sau sa ajungi la o anumita metoda datorita .this in interiorul unei clase.
+this reprezinta obiectul curent, poti sa apelezi sau sa ajungi la o anumita metoda datorita .this in interiorul unei clase. E obligatiu atunci cand trebuie sa ne 
+folosim de un obiect, metodata, camp sau array in afara functiei clasei.
 3.De ce sunt câmpurile de obicei private, iar metodele public?
 Ca datele sa fie schimbate doar prin metode, care respecta regulile.
