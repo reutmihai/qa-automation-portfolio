@@ -1,0 +1,6 @@
+1.  Ce primești dacă apelezi o funcție async fără await?
+Fara away nu primesti valoarea, doar promisiunea insasi.
+2.  Când folosești Promise.all în loc de mai multe await la rând?
+Prmose.all are mai multe promisiuni in paralel, asteptand sa fie toate gata., iar rezultatul e o lista cu valori in aceeai ordine.
+3.  Ce face finally și când rulează?
+finally ruleaza mereu, cu sau fara valoare, poate fi si un mesaj la finalul unei promisiuni, verificari.
