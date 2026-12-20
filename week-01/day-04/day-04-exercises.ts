@@ -57,10 +57,10 @@ tracker.report("Typo in footer", "Low");
 tracker.report("Payment fails with valid card", "Critical");
 tracker.report("Cart badge not updated", "Medium");
 // ### II ###
-tracker.getCount();
+console.log(tracker.getCount());
 // ###  III  ###
-tracker.close(2);
-tracker.close(99);
+console.log(tracker.close(2));
+console.log(tracker.close(99));
 
 // ### IV ###
 console.log(
